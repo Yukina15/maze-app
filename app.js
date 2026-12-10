@@ -6,6 +6,8 @@ const betaDiv = document.getElementById("beta");
 let tiltX = 0;
 let tiltY = 0;
 
+alert("1.0");
+
 function onOrientation(e) {
     if (e.beta === null) return;
     tiltX = e.gamma;
@@ -19,6 +21,7 @@ function showTilt() {
 }
 
 startBtn.addEventListener("click", async () => {
+    alert("!");
     if(typeof DeviceOrientationEvent.requestPermission === "function") {
         const res = await DeviceOrientationEvent.requestPermission();
         if(res !== "granted") {
