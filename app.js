@@ -1,36 +1,50 @@
 const startBtn = document.getElementById("startBtn");
 const statusDiv = document.getElementById("status");
-const gammaDiv = document.getElementById("gamma");
-const betaDiv = document.getElementById("beta");
-const dirDiv = document.getElementById("dir");
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+
+const TEST_TILT = 20;
+const R = 10;
+const MOVE = 0.2;
 
 let tiltX = 0;
 let tiltY = 0;
+let x = canvas.width / 2;
+let y = canvas.height / 2;
 
-alert("1.2");
+alert("1.0");
+
+
+function update() {
+    x = x + tiltX * MOVE;
+    y = y + tiltY * MOVE;
+
+    if (x < R) x = R;
+    if (x > canvas.width - R) x = canvas.width - R;
+    if (y < R) y = R;
+    if (y > canvas.height - R) y = canvas.height - R;
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.beginPath();
+    ctx.arc(x, y, R, 0, Math.PI * 2);
+    ctx.fillStyle = "#e11d48"
+    ctx.fill();
+}
+
+function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
 
 function onOrientation(e) {
     if (e.beta === null) return;
     tiltX = e.gamma;
     tiltY = e.beta;
-    showTilt();
 }
 
-function showTilt() {
-    gammaDiv.textContent = Math.round(tiltX);
-    betaDiv.textContent = Math.round(tiltY);
-
-    if(tiltX > 10){
-        dirDiv.textContent = "右に傾いています";
-    }else if(tiltX < -10){
-        dirDiv.textContent = "左に傾いています";
-    }else{
-        dirDiv.textContent = "";
-    }
-
-
-
-}
 
 startBtn.addEventListener("click", async () => {
     if(typeof DeviceOrientationEvent.requestPermission === "function") {
@@ -41,5 +55,7 @@ startBtn.addEventListener("click", async () => {
         }
     }
     window.addEventListener("deviceorientation",onOrientation);
-    statusDiv.textContent= "計測中";
-})
+    statusDiv.textContent= "センサー使用中";
+});
+
+loop();
