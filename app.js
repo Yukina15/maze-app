@@ -47,6 +47,7 @@ function onOrientation(e) {
 
 
 startBtn.addEventListener("click", async () => {
+    alert("!");
     if(typeof DeviceOrientationEvent.requestPermission === "function") {
         const res = await DeviceOrientationEvent.requestPermission();
         if(res !== "granted") {
