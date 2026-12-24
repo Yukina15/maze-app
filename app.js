@@ -7,15 +7,17 @@ const earth = document.getElementById("earth");
 
 const TEST_TILT = 20;
 const R = 10;
-const GRAVITY = 0.5;
 const FRICTION = 0.98;
 const BOUNCE = 0.5;
+
+
 let tiltX = 0;
 let tiltY = 0;
 let x = canvas.width / 2;
 let y = canvas.height / 2;
 let vx = 0;
 let vy = 0;
+let GRAVITY = 0.5;
 
 alert("3.1.3");
 
