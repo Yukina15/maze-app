@@ -4,25 +4,35 @@ const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
 const TEST_TILT = 20;
-const R = 11;
-const MOVE = 0.5;
+const R = 10;
+const GRAVITY = 0.5;
+const FRICTION = 0.98;
+const BOUNCE = 0.5;
 
 let tiltX = 0;
 let tiltY = 0;
 let x = canvas.width / 2;
 let y = canvas.height / 2;
+let vx = 0;
+let vy = 0;
 
-alert("2.1.1");
+alert("3.1.1");
 
 
 function update() {
-    x = x + tiltX * MOVE;
-    y = y + tiltY * MOVE;
+    const ax = Math.sin(tiltX * Math.PI / 180) * GRAVITY;
+    const ay = Math.sin(tiltY * Math.PI / 180) * GRAVITY;
 
-    if (x < R) x = R;
-    if (x > canvas.width - R) x = canvas.width - R;
-    if (y < R) y = R;
-    if (y > canvas.height - R) y = canvas.height - R;
+    vx = (vx + ax) * FRICTION;
+    vy = (vy + ay) * FRICTION;
+
+    x = x + vx;
+    y = y + vy;
+
+    if (x < R) {x = R; vx = -vx * BOUNCE; }
+    if (x > canvas.width - R) {x = canvas.width - R; vx = -vx * BOUNCE; }
+    if (y < R) {y = R; vy = -vy * BOUNCE; }
+    if (y > canvas.height - R) {y = canvas.height - R; vy = -vy * BOUNCE; }
 }
 
 function draw() {
