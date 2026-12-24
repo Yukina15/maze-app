@@ -4,7 +4,7 @@ const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
 const TEST_TILT = 20;
-const R = 10;
+const R = 11;
 const MOVE = 0.5;
 
 let tiltX = 0;
@@ -29,7 +29,7 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.beginPath();
     ctx.arc(x, y, R, 0, Math.PI * 2);
-    ctx.fillStyle = "#e11d48"
+    ctx.fillStyle = "#ee0739"
     ctx.fill();
 }
 
