@@ -39,7 +39,7 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.beginPath();
     ctx.arc(x, y, R, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff"
+    ctx.fillStyle = "#000000"
     ctx.fill();
 }
 
