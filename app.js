@@ -6,8 +6,8 @@ const ctx = canvas.getContext("2d");
 const TEST_TILT = 20;
 const R = 10;
 const GRAVITY = 0.5;
-const FRICTION = 0.90;
-const BOUNCE = 1;
+const FRICTION = 0.98;
+const BOUNCE = 0.5;
 
 let tiltX = 0;
 let tiltY = 0;
@@ -16,7 +16,7 @@ let y = canvas.height / 2;
 let vx = 0;
 let vy = 0;
 
-alert("3.1.2");
+alert("3.1.3");
 
 
 function update() {
@@ -39,7 +39,7 @@ function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.beginPath();
     ctx.arc(x, y, R, 0, Math.PI * 2);
-    ctx.fillStyle = "#cc2a2a"
+    ctx.fillStyle = "#ff0000"
     ctx.fill();
 }
 
