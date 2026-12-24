@@ -2,13 +2,14 @@ const startBtn = document.getElementById("startBtn");
 const statusDiv = document.getElementById("status");
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
+const moon = document.getElementById("moon");
+const earth = document.getElementById("earth");
 
 const TEST_TILT = 20;
 const R = 10;
 const GRAVITY = 0.5;
 const FRICTION = 0.98;
 const BOUNCE = 0.5;
-
 let tiltX = 0;
 let tiltY = 0;
 let x = canvas.width / 2;
@@ -18,6 +19,13 @@ let vy = 0;
 
 alert("3.1.3");
 
+moon.addEventListener("click", async () => {
+    GRAVITY = 0.0833333333333;
+});
+
+earth.addEventListener("click", async () => {
+    GRAVITY = 0.5;
+});
 
 function update() {
     const ax = Math.sin(tiltX * Math.PI / 180) * GRAVITY;
